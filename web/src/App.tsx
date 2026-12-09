@@ -1,9 +1,9 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from "react-router";
 import { useDay, useMeta } from "./api";
 import { TeamMark } from "./components/bits";
+import { SportMenu } from "./components/SportMenu";
 import { etDate } from "./format";
 import { useLiveScoreboard } from "./live";
-import { HUB_URL, SPORTS, THIS_SPORT } from "./sports";
 
 /** The brand mark: the same baseball as the browser-tab icon (index.html), white with red stitches in either theme. */
 function Baseball() {
@@ -30,7 +30,7 @@ export function Layout() {
             <NavLink to="/track-record">Track record</NavLink>
             <NavLink to="/methodology"><span className="wide-only">How it works</span><span className="narrow-only">About</span></NavLink>
           </nav>
-          <SportSwitch />
+          <SportMenu />
         </div>
         <LiveBanner />
       </header>
@@ -51,22 +51,6 @@ export function Layout() {
       {/* a new page starts at the top; back and forward return to where you were */}
       <ScrollRestoration />
     </div>
-  );
-}
-
-/** Links to the other sports' forecasters and the hub page above them; this sport is highlighted. */
-function SportSwitch() {
-  return (
-    <nav className="sport-switch" aria-label="Sports">
-      <a href={HUB_URL} title="All sports: today's games and every forecaster">All</a>
-      {SPORTS.map((s) =>
-        s.key === THIS_SPORT ? (
-          <span key={s.key} className="active" aria-current="page">{s.label}</span>
-        ) : (
-          <a key={s.key} href={s.url} title={s.name}>{s.label}</a>
-        ),
-      )}
-    </nav>
   );
 }
 

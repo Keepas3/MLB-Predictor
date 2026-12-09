@@ -191,11 +191,13 @@ GitHub's own cron can't promise. An outside service starts the workflow instead.
      early-afternoon Eastern games to late West Coast games and extra innings.
 3. Most pings finish in seconds ("nothing due").
 
-### Joining the hub
+### The hub and the sport menu
 
-The site switcher (`web/src/sports.ts`) already lists NBA, NFL and MLB. Once this site is live:
-add MLB to the hub page's sport list (`hub.js` in `keepas3.github.io`), and add the MLB entry to
-`sports.ts` in the NBA and NFL repositories.
+The button at the top right (`MLB ▾`, `web/src/components/SportMenu.tsx`) opens **Home** (labelled
+"My Hub", the hub page) and a **Sports** group with NBA, NFL and MLB. This sport carries a tick
+and links back to this site's own home page. The sports come from `web/src/sports.ts`; the hub
+page (`hub.js` in `keepas3.github.io`) and the NBA and NFL sites list MLB too. To add another
+sport, add it to all of those lists.
 
 ## Backtest
 
