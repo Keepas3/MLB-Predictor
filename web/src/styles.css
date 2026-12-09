@@ -231,7 +231,8 @@ ul.plain { list-style: none; padding: 0; margin: 0; display: flex; flex-directio
   .narrow-only { display: inline; }
   .card { padding: 0.85rem 0.8rem; }
 }
-@media (max-width: 960px) {
+/* The standings tables need about 1020px for all fourteen columns; below that the secondary ones go. */
+@media (max-width: 1030px) {
   .wide-lg { display: none; }
 }
 @media (max-width: 640px) {
@@ -239,6 +240,7 @@ ul.plain { list-style: none; padding: 0; margin: 0; display: flex; flex-directio
   .table .sticky-1, .table .sticky-2 { position: sticky; background: var(--surface-1); z-index: 1; }
   .table .sticky-1 { left: 0; box-sizing: border-box; width: 1.9rem; min-width: 1.9rem; max-width: 1.9rem; padding-left: 0.3rem; padding-right: 0.3rem; }
   .table .sticky-2 { left: 1.9rem; box-shadow: 1px 0 0 var(--border); }
+  .standings-table .sticky-2 { left: 0; } /* no rank column in these tables */
   .games-table th, .games-table td { padding-left: 0.3rem; padding-right: 0.3rem; }
   .day-tab { padding: 0.3rem 0.55rem; }
   .day-tab-name { font-size: 0.82rem; }
@@ -571,19 +573,23 @@ td.strong { font-weight: 600; }
 
 .prose .formula { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.9rem; background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.8rem; }
 
-/* Same column widths in every division table, so the eight tables line up when the page is
-   wide enough for all their columns; the last column (next game / playoff finish) takes the rest. */
-@media (min-width: 1120px) {
+/* Same column widths in every division table, so the six tables line up when the page is
+   wide enough for all their columns; the last column (next game / playoff finish) takes the rest.
+   Columns: Team, W, L, Pct, GB, RS, RA, Diff, Home, Road, L10, Strk, Form, Next. (The wild-card
+   table is Team, W, L, Pct, WCGB and reuses the first five.) The widths go by position, so keep
+   them in step with the th order in DivisionTable (pages/HomePage.tsx). The page is at its widest
+   (1150px of table) from 1180px up, which leaves Next about 170px. */
+@media (min-width: 1180px) {
   .standings-table { table-layout: fixed; }
-  .standings-table th:nth-child(1) { width: 2rem; }
-  .standings-table th:nth-child(2) { width: 14.5rem; }
-  .standings-table th:nth-child(n+3):nth-child(-n+5) { width: 2.3rem; }
-  .standings-table th:nth-child(6) { width: 3.8rem; }
-  .standings-table th:nth-child(7), .standings-table th:nth-child(8) { width: 3rem; }
-  .standings-table th:nth-child(9) { width: 3.4rem; }
-  .standings-table th:nth-child(n+10):nth-child(-n+12) { width: 3.6rem; }
-  .standings-table th:nth-child(13) { width: 3rem; }
-  .standings-table th:nth-child(14) { width: 9rem; }
+  .standings-table th:nth-child(1) { width: 14rem; }
+  .standings-table th:nth-child(2), .standings-table th:nth-child(3) { width: 2.6rem; }
+  .standings-table th:nth-child(4), .standings-table th:nth-child(5) { width: 3.2rem; }
+  .standings-table th:nth-child(6), .standings-table th:nth-child(7) { width: 2.8rem; }
+  .standings-table th:nth-child(8) { width: 3.2rem; }
+  .standings-table th:nth-child(9), .standings-table th:nth-child(10) { width: 3.8rem; }
+  .standings-table th:nth-child(11) { width: 2.8rem; }
+  .standings-table th:nth-child(12) { width: 3.8rem; }
+  .standings-table th:nth-child(13) { width: 16.6rem; }
   .standings-table td { overflow: hidden; text-overflow: ellipsis; }
 }
 
