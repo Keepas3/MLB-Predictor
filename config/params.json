@@ -1,0 +1,19 @@
+{
+ "version": "2026-12-08",
+ "rating": {
+  "xi": 0.002,
+  "season_carry": 0.7,
+  "ridge": 40.0,
+  "sigma": 4.25,
+  "total_offset": 0.109,
+  "park_xi": 0.0007,
+  "park_games": 120.0
+ },
+ "pitcher": {
+  "xi": 0.001,
+  "shrink_fip": 60.0,
+  "shrink_ra": 200.0,
+  "k_fip": 0.856,
+  "k_ra": 0.223
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "holdout_season": "2026",
+ "tune_seasons": [
+  "2023",
+  "2024",
+  "2025"
+ ],
+ "games": 2469,
+ "variants": {
+  "model": {
+   "label": "Model",
+   "accuracy": 0.56865127582017,
+   "brier": 0.24395395746811993,
+   "log_loss": 0.6808411968344974,
+   "margin_mae": 3.4628783184273946,
+   "total_mae": 3.521404998361678,
+   "n": 2469
+  },
+  "no_starters": {
+   "label": "Model without starting pitchers",
+   "accuracy": 0.5589307411907655,
+   "brier": 0.24478599566481074,
+   "log_loss": 0.6826196762168405,
+   "margin_mae": 3.4713526048073104,
+   "total_mae": 3.5354889248339165,
+   "n": 2469
+  },
+  "always_home": {
+   "label": "Always the home team",
+   "accuracy": 0.528554070473876,
+   "brier": 0.24918552260598903,
+   "log_loss": 0.6915173436235345,
+   "margin_mae": null,
+   "total_mae": null,
+   "n": 2469
+  },
+  "market": {
+   "label": "Betting market",
+   "accuracy": 0.5722964763061968,
+   "brier": 0.24308885601863103,
+   "log_loss": 0.6790618030251941,
+   "margin_mae": null,
+   "total_mae": null,
+   "n": 2469
+  },
+  "model_on_market_games": {
+   "label": "Model (games with a market line)",
+   "accuracy": 0.56865127582017,
+   "brier": 0.24395395746811993,
+   "log_loss": 0.6808411968344974,
+   "margin_mae": null,
+   "total_mae": null,
+   "n": 2469
+  },
+  "espn": {
+   "label": "ESPN projection",
+   "accuracy": 0.5565006075334143,
+   "brier": 0.2456204114864317,
+   "log_loss": 0.6844244152528115,
+   "margin_mae": null,
+   "total_mae": null,
+   "n": 2469
+  },
+  "model_on_espn_games": {
+   "label": "Model (games with an ESPN projection)",
+   "accuracy": 0.56865127582017,
+   "brier": 0.24395395746811993,
+   "log_loss": 0.6808411968344974,
+   "margin_mae": null,
+   "total_mae": null,
+   "n": 2469
+  }
+ },
+ "better_record_accuracy": 0.5447549615228837,
+ "comparisons": {
+  "model vs no starters": {
+   "mean_diff": -0.0017784793823430684,
+   "lo": -0.00434294805489197,
+   "hi": 0.0007112910495466412,
+   "n": 2469
+  },
+  "model vs always home": {
+   "mean_diff": -0.010676146789036927,
+   "lo": -0.01614997983553918,
+   "hi": -0.005324917867200713,
+   "n": 2469
+  },
+  "model vs market": {
+   "mean_diff": 0.0017793938093032498,
+   "lo": -0.0009307425545607017,
+   "hi": 0.004542365646307435,
+   "n": 2469
+  },
+  "model vs espn": {
+   "mean_diff": -0.0035832184183140965,
+   "lo": -0.00821516073895709,
+   "hi": 0.0009173143118077762,
+   "n": 2469
+  }
+ },
+ "starter": {
+  "k_fip": 0.8556274320766681,
+  "k_ra": 0.22269411729806962,
+  "k_fip_ci": [
+   0.5849455690063582,
+   1.1475168492731986
+  ],
+  "k_ra_ci": [
+   -0.18542248643907225,
+   0.6182305238847342
+  ]
+ },
+ "sigma": 4.249999999999992,
+ "total_offset": 0.1094816142560106,
+ "calibration": [
+  {
+   "lo": 0.5,
+   "hi": 0.6,
+   "n": 2006,
+   "predicted": 0.5443622514472963,
+   "actual": 0.5543369890329013
+  },
+  {
+   "lo": 0.6,
+   "hi": 0.7,
+   "n": 443,
+   "predicted": 0.630674508540893,
+   "actual": 0.618510158013544
+  },
+  {
+   "lo": 0.7,
+   "hi": 0.8,
+   "n": 20,
+   "predicted": 0.7217943935113642,
+   "actual": 0.9
+  }
+ ],
+ "caveat": "The backtest gives the model the pitcher who actually started; live forecasts use the announced probable starter, which is usually but not always the same. The market line is the closing line (just before first pitch), so it already knows the confirmed starters, lineups and weather."
+}
